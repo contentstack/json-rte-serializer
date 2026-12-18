@@ -78,6 +78,12 @@ export const jsonToMarkdownSerializer = (jsonValue: any): string => {
         if(emptyTableHead) children = emptyTableHead + children
       }
     }
+    if(jsonValue['type'] === 'thead') {
+      // the delimiter row needs one cell per header cell, and `cols` is stored on the table, not on thead
+      let headerRow: any = Array.from(jsonValue['children'] || []).find((child: any) => child.type === 'tr')
+      let cols = headerRow?.children?.length || jsonValue['attrs']?.cols
+      return ELEMENT_TYPES['thead']({ ...jsonValue['attrs'], cols }, children)
+    }
     if(jsonValue['type'] === 'td' || jsonValue['type'] === 'th') {
       let NonAllowedTableChild = Array.from(jsonValue['children']).find((child: any) => elementsToAvoidWithinMarkdownTable.includes(child.type))
       if(NonAllowedTableChild) children = Node.string(jsonValue)
