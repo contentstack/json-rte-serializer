@@ -61,8 +61,7 @@ export const ELEMENT_TYPES: IJsonToMarkdownElementTags = {
     let imageURL = attrsJson?.['url'] ? attrsJson['url'] : ''
     return `
     
-![${imageAlt}]
-(${imageURL})`
+![${imageAlt}](${imageURL})`
     }
     return ''
   },
@@ -103,8 +102,7 @@ ${child}`
       let assetURL = attrsJson?.['asset-link'] ? attrsJson['asset-link'] : ''
       return `
       
-![${assetName}]
-(${assetURL})`
+![${assetName}](${assetURL})`
       }
     }
     else if(attrsJson?.['display-type'] === 'link') {
@@ -137,7 +135,7 @@ ${child}`
           for(let i = 0; i < attrs.cols; i++) {
             tableBreak += ' ----- |'
           }
-          return `${child}\n${tableBreak}\n`
+          return `${child}${tableBreak}\n`
         }
     }
     

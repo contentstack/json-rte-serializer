@@ -289,8 +289,7 @@ This is a paragraph with \`inline code\`.`
     
 
       
-![test-base-64.jpeg]
-(./image.jpeg)`
+![test-base-64.jpeg](./image.jpeg)`
 }, 
 {
     "title": "Anchor Link Conversion",
